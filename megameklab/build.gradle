@@ -59,7 +59,11 @@ ext {
 }
 
 dependencies {
-    implementation "org.megamek:megamek:${version}"
+    // The Lab shares MegaMek's game data and models, but never opens the Vulkan board.
+    implementation("org.megamek:megamek:${version}") {
+        exclude group: 'org.megamek', module: 'render-vulkan'
+        exclude group: 'org.lwjgl', module: 'lwjgl-vulkan'
+    }
 
     implementation 'com.fasterxml.jackson.core:jackson-core:2.22.3'
     implementation 'com.fasterxml.jackson.core:jackson-databind:2.22.3'
